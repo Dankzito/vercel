@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Imágenes Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-controls">
+            <button class="theme-toggle">
+                <span class="light-mode-icon">☀️</span>
+                <span class="dark-mode-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="gallery-container">
+        <div class="main-image-container">
+            <button class="nav-button prev-button">←</button>
+            <img src="timbitalomonaco.webp" alt="Imagen Principal" class="main-image">
+            <button class="nav-button next-button">→</button>
+        </div>
+
+        <div class="thumbnail-gallery">
+            <div class="thumbnail-item active">
+                <img src="tmbita2_1.webp" alt="Miniatura 1" class="thumbnail-image">
+            </div>
+            <div class="thumbnail-item">
+                <img src="tmbita3.webp" alt="Miniatura 2" class="thumbnail-image">
+            </div>
+            <div class="thumbnail-item">
+                <img src="tarziabrimarcos.webp" alt="Miniatura 3" class="thumbnail-image">
+            </div>
+            <div class="thumbnail-item">
+                <img src="timbitalomonaco.webp" alt="Miniatura 4" class="thumbnail-image">
+            </div>
+        </div>
+
+        <div class="music-controls">
+            <audio id="background-music" loop>
+                <source src="Aventura - Obsesion.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio.
+            </audio>
+            <button id="music-toggle">Reproducir Música</button>
+            <input type="range" id="volume-control" min="0" max="1" step="0.1" value="0.5">
+            <a href="https://youtu.be/SEjw5rdyvVg?si=zquCW2t6atfKBw75" target="_blank" class="music-link">🎵 Ver Canción Original</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

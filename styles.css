@@ -1,0 +1,249 @@
+/* Estilos base */
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --overlay-bg: rgba(0, 0, 0, 0.8);
+    --control-bg: #e0e0e0;
+    --control-hover: #d0d0d0;
+    --transition-speed: 0.3s;
+}
+
+/* Modo oscuro */
+.dark-mode {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --overlay-bg: rgba(0, 0, 0, 0.9);
+    --control-bg: #333333;
+    --control-hover: #444444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: 
+        background-color var(--transition-speed),
+        color var(--transition-speed);
+    padding: 20px;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Header y Controles de Tema */
+.header-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.theme-toggle {
+    background-color: var(--control-bg);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+/* Imagen Principal */
+.main-image-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.main-image {
+    max-width: 100%;
+    max-height: 70vh;
+    min-height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255,255,255,0.7);
+    border: none;
+    font-size: 30px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+.nav-button:hover {
+    background-color: rgba(255,255,255,0.9);
+}
+
+.prev-button {
+    left: 10px;
+}
+
+.next-button {
+    right: 10px;
+}
+
+/* Galería de Miniaturas */
+.thumbnail-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.thumbnail-item {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+    flex: 0 0 auto;
+}
+
+.thumbnail-item.active,
+.thumbnail-item:hover {
+    opacity: 1;
+}
+
+.thumbnail-image {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.thumbnail-image:hover {
+    transform: scale(1.05);
+}
+
+/* Controles de Música */
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+#music-toggle {
+    background-color: var(--control-bg);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 
+        background-color var(--transition-speed),
+        transform var(--transition-speed);
+}
+
+#music-toggle:hover {
+    background-color: var(--control-hover);
+}
+
+#music-toggle.playing {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+/* Enlace de Música */
+.music-link {
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: var(--control-bg);
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: 
+        background-color var(--transition-speed),
+        color var(--transition-speed);
+}
+
+.music-link:hover {
+    background-color: var(--control-hover);
+    color: var(--text-color);
+}
+
+.dark-mode .music-link {
+    color: white;
+}
+
+/* Control de Volumen */
+#volume-control {
+    width: 100px;
+}
+
+/* Responsive Breakpoints */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .main-image {
+        min-height: 250px;
+        max-height: 50vh;
+    }
+
+    .nav-button {
+        font-size: 24px;
+        padding: 8px 12px;
+    }
+
+    .thumbnail-image {
+        width: 80px;
+        height: 60px;
+    }
+
+    .music-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .main-image {
+        min-height: 200px;
+        max-height: 40vh;
+    }
+
+    .thumbnail-gallery {
+        gap: 10px;
+    }
+
+    .thumbnail-image {
+        width: 70px;
+        height: 50px;
+    }
+
+    .nav-button {
+        font-size: 20px;
+        padding: 6px 10px;
+    }
+}
